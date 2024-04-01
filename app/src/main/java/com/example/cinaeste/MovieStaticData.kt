@@ -1,4 +1,6 @@
-package com.example.cinaeste.data
+package com.example.cinaeste
+
+import com.example.cinaeste.Movie
 
 fun favoriteMovies(): List<Movie> {
     return listOf(

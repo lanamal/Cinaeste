@@ -1,4 +1,4 @@
-package com.example.cinaeste.data
+package com.example.cinaeste
 
 object MovieRepository {
 

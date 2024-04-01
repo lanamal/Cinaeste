@@ -1,7 +1,7 @@
-package com.example.cinaeste.viewmodel
+package com.example.cinaeste
 
-import com.example.cinaeste.data.Movie
-import com.example.cinaeste.data.MovieRepository
+import com.example.cinaeste.Movie
+import com.example.cinaeste.MovieRepository
 
 class MovieListViewModel {
 
