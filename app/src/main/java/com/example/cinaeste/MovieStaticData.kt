@@ -6,20 +6,20 @@ fun favoriteMovies(): List<Movie> {
     return listOf(
         Movie(1,"Pride and prejudice",
             "Sparks fly when spirited Elizabeth Bennet meets single, rich, and proud  Mr. Darcy. But Mr. Darcy reluctantly finds himself falling in love with a woman beneath his class. Can each overcome their own pride and prejudice?",
-        "16.02.2005.","https://www.imdb.com/title/tt0414387/",
-        "drama"),
-    Movie(2,"Titanic",
-        "84 years later, a 100 year-old woman named Rose DeWitt Bukater tells the story about her life set in April 10th 1912, on a ship called Titanic when young Rose boards the departing ship. Meanwhile, a drifter and artist named Jack Dawson and his best friend Fabrizio De Rossi win third-class tickets to the ship in a game. And she explains the whole story from departure until the death of Titanic on its first and last voyage April 15th, 1912 at 2:20 in the morning.",
-    "19.12.1997.","https://www.imdb.com/title/tt0120338/",
-    "adventure"),
-    Movie(3,"Romeo + Juliet",
-        "A modern twisted version of William Shakespeare's play about two young people from opposite families who fall in love in secret.",
-        "27.10.1996.","https://www.imdb.com/title/tt0117509/",
-        "tragedy"),
-    Movie(4,"Parasite",
-        "This is a movie about a class struggle in South Korea, like what movie Us attempts to do but done properly. It is a stark reminder of what true living standards for most South Koreans look like, and its realism is very painful.",
-        "08.11.2019.","https://www.imdb.com/title/tt6751668/",
-        "drama")
+            "16.02.2005.","https://www.imdb.com/title/tt0414387/",
+            "drama"),
+        Movie(2,"Titanic",
+            "84 years later, a 100 year-old woman named Rose DeWitt Bukater tells the story about her life set in April 10th 1912, on a ship called Titanic when young Rose boards the departing ship. Meanwhile, a drifter and artist named Jack Dawson and his best friend Fabrizio De Rossi win third-class tickets to the ship in a game. And she explains the whole story from departure until the death of Titanic on its first and last voyage April 15th, 1912 at 2:20 in the morning.",
+            "19.12.1997.","https://www.imdb.com/title/tt0120338/",
+            "adventure"),
+        Movie(3,"Romeo + Juliet",
+            "A modern twisted version of William Shakespeare's play about two young people from opposite families who fall in love in secret.",
+            "27.10.1996.","https://www.imdb.com/title/tt0117509/",
+            "romance"),
+        Movie(4,"Parasite",
+            "This is a movie about a class struggle in South Korea, like what movie Us attempts to do but done properly. It is a stark reminder of what true living standards for most South Koreans look like, and its realism is very painful.",
+            "08.11.2019.","https://www.imdb.com/title/tt6751668/",
+            "drama")
     )
 }
 fun recentMovies(): List<Movie> {

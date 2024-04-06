@@ -2,7 +2,6 @@ package com.example.cinaeste
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import com.example.cineaste.R
 import android.app.SearchManager
 import android.content.ActivityNotFoundException
 import android.content.Context
