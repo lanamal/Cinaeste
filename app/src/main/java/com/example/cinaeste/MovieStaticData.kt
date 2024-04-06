@@ -15,7 +15,7 @@ fun favoriteMovies(): List<Movie> {
     Movie(3,"Romeo + Juliet",
         "A modern twisted version of William Shakespeare's play about two young people from opposite families who fall in love in secret.",
         "27.10.1996.","https://www.imdb.com/title/tt0117509/",
-        "tragedy"),
+        "romance"),
     Movie(4,"Parasite",
         "This is a movie about a class struggle in South Korea, like what movie Us attempts to do but done properly. It is a stark reminder of what true living standards for most South Koreans look like, and its realism is very painful.",
         "08.11.2019.","https://www.imdb.com/title/tt6751668/",
