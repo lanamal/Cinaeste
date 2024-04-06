@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.cineaste"
+    namespace = "com.example.cinaeste"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.cineaste"
+        applicationId = "com.example.cinaeste"
         minSdk = 30
         targetSdk = 34
         versionCode = 1
