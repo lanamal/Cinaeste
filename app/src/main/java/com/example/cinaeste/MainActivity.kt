@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.cinaeste.MovieRepository.getFavoriteMovies
 import com.example.cinaeste.MovieRepository.getRecentMovies
-import com.example.cineaste.R
 
 class MainActivity : AppCompatActivity() {
     private lateinit var favoriteMovies: RecyclerView
