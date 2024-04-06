@@ -8,7 +8,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.cinaeste.data.Movie
-import com.example.cineaste.R
 
 class MovieListAdapter(
     private var movies: List<Movie>
