@@ -1,17 +1,18 @@
 package com.example.cinaeste
 
-import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import android.app.SearchManager
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Bundle
 import android.util.Log
 import android.widget.ImageView
 import android.widget.TextView
-import com.example.cinaeste.MovieRepository.getFavoriteMovies
-import com.example.cinaeste.MovieRepository.getRecentMovies
+import androidx.appcompat.app.AppCompatActivity
+import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.setupWithNavController
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 
 class MovieDetailActivity : AppCompatActivity() {
@@ -26,7 +27,7 @@ class MovieDetailActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main2)
+        setContentView(R.layout.activity_movie_detail)
         title = findViewById(R.id.movie_title)
         overview = findViewById(R.id.movie_overview)
         releaseDate = findViewById(R.id.movie_release_date)
@@ -50,6 +51,10 @@ class MovieDetailActivity : AppCompatActivity() {
         shareButton.setOnClickListener{
             shareOverview()
         }
+        val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment1) as NavHostFragment
+        val navController = navHostFragment.navController
+        val navView: BottomNavigationView = findViewById(R.id.bottomNavigation1)
+        navView.setupWithNavController(navController)
     }
     private fun populateDetails() {
         title.text=movie.title
@@ -64,12 +69,12 @@ class MovieDetailActivity : AppCompatActivity() {
             .getIdentifier("picture1", "drawable", context.packageName)
         poster.setImageResource(id)
     }
-    private fun getMovieByTitle(name:String): Movie {
+    private fun getMovieByTitle(name:String):Movie{
         val movies: ArrayList<Movie> = arrayListOf()
         movies.addAll(getRecentMovies())
         movies.addAll(getFavoriteMovies())
         val movie= movies.find { movie -> name == movie.title }
-        return movie?: Movie(0,"Test","Test","Test","Test","Test")
+        return movie?:Movie(0,"Test","Test","Test","Test","Test")
     }
     private fun showWebsite(){
         val webIntent: Intent = Intent(Intent.ACTION_VIEW, Uri.parse(movie.homepage))

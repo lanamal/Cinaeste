@@ -21,7 +21,6 @@ import androidx.test.espresso.intent.Intents.intended
 import androidx.test.espresso.intent.matcher.IntentMatchers.*
 import androidx.test.espresso.matcher.ViewMatchers.*
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.example.cinaeste.MovieRepository.getFavoriteMovies
 import org.hamcrest.Description
 import org.hamcrest.TypeSafeMatcher
 import org.junit.Test

@@ -2,7 +2,7 @@ package com.example.cinaeste
 
 import com.example.cinaeste.Movie
 
-fun favoriteMovies(): List<Movie> {
+fun getFavoriteMovies(): List<Movie> {
     return listOf(
         Movie(1,"Pride and prejudice",
             "Sparks fly when spirited Elizabeth Bennet meets single, rich, and proud  Mr. Darcy. But Mr. Darcy reluctantly finds himself falling in love with a woman beneath his class. Can each overcome their own pride and prejudice?",
@@ -22,7 +22,7 @@ fun favoriteMovies(): List<Movie> {
             "drama")
     )
 }
-fun recentMovies(): List<Movie> {
+fun getRecentMovies(): List<Movie> {
     return listOf(
         Movie(1,"Furiosa: A Mad Max Saga",
             "The origin story of renegade warrior Furiosa before her encounter and teamup with Mad Max.",
@@ -41,4 +41,12 @@ fun recentMovies(): List<Movie> {
             "20.08.2015.","https://www.imdb.com/title/tt4273886/",
             "comedy"),
     )
+}
+
+fun getMovieActors():Map<String,List<String>>{
+    return mapOf<String,List<String>>("Parasite" to listOf("Song Kang-ho","Lee Sun-kyun","Cho Yeo-jeong","Choi Woo-sik","Park So-dam"),"Pride and prejudice" to listOf("Keira Knightley","Talulah Riley","Rosamund Pike"))
+}
+
+fun getSimilarMovies():Map<String,List<String>>{
+    return mapOf<String,List<String>>("Parasite" to listOf("Ballerina","Call","Unlocked"),"Pride and prejudice" to listOf("Breathe","The Notebook","Little Women"))
 }

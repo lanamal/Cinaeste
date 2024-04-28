@@ -1,6 +1,5 @@
 package com.example.cinaeste
 
-import com.example.cinaeste.MovieRepository.getFavoriteMovies
 import org.junit.Assert.assertEquals
 import org.hamcrest.CoreMatchers.`is` as Is
 import org.hamcrest.MatcherAssert.*
