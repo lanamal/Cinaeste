@@ -9,7 +9,7 @@ import android.widget.Toast
 
 class ConnectivityBroadcastReceiver : BroadcastReceiver() {
 
-    @SuppressLint("ServiceCast")
+    @SuppressLint("ServiceCast", "UnsafeProtectedBroadcastReceiver")
     override fun onReceive(context: Context, intent: Intent) {
         val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         val network = cm.activeNetwork

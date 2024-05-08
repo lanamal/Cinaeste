@@ -14,7 +14,7 @@ class FavoriteMoviesFragment : Fragment() {
     private lateinit var favoriteMoviesAdapter: MovieListAdapter
     private var favoriteMoviesList =  getFavoriteMovies()
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        var view =  inflater.inflate(R.layout.fragment_favorite_movies, container, false)
+        val view =  inflater.inflate(R.layout.fragment_favorite_movies, container, false)
         favoriteMovies = view.findViewById(R.id.favoriteMovies)
         favoriteMovies.layoutManager = GridLayoutManager(activity, 2)
         favoriteMoviesAdapter = MovieListAdapter(arrayListOf()) { movie -> showMovieDetails(movie) }
