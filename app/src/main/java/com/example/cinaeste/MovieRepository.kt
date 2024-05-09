@@ -17,7 +17,7 @@ sealed class Result<out R> {
 
 object MovieRepository {
 
-    private const val tmdb_api_key : String = "28352ac52f5d126c178dc2fe298341ae"
+    private val tmdb_api_key : String = BuildConfig.TMDB_API_KEY
 
     suspend fun searchRequest(
         query: String
@@ -34,7 +34,7 @@ object MovieRepository {
                     val results = jo.getJSONArray("results")
                     for (i in 0 until results.length()) {
                         val movie = results.getJSONObject(i)
-                        val title = movie.getString("original_title")
+                        val title = movie.getString("title")
                         val id = movie.getInt("id")
                         val posterPath = movie.getString("poster_path")
                         val overview = movie.getString("overview")
@@ -66,7 +66,7 @@ object MovieRepository {
                 (url.openConnection() as? HttpURLConnection)?.run {
                     val result = this.inputStream.bufferedReader().use { it.readText() }
                     val jsonObject = JSONObject(result)
-                    movie.title = jsonObject.getString("original_title")
+                    movie.title = jsonObject.getString("title")
                     movie.id = jsonObject.getLong("id")
                     movie.posterPath = jsonObject.getString("poster_path")
                     movie.overview = jsonObject.getString("overview")

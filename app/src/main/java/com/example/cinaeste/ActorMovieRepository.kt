@@ -12,8 +12,7 @@ import java.net.URL
 
 object ActorMovieRepository {
 
-    private const val tmdb_api_key : String = "28352ac52f5d126c178dc2fe298341ae"
-
+    private val tmdb_api_key : String = BuildConfig.TMDB_API_KEY
 
     suspend fun getActors(
         id: Long
