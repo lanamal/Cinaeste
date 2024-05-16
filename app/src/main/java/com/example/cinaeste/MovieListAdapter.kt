@@ -25,15 +25,11 @@ class MovieListAdapter(
     override fun getItemCount(): Int = movies.size
     @SuppressLint("DiscouragedApi")
     override fun onBindViewHolder(holder: MovieViewHolder, position: Int) {
-        holder.movieTitle.text = movies[position].title
-        val genreMatch: String? = movies[position].genre
-        val context: Context = holder.movieImage.context
-        var id: Int = 0;
-        if (genreMatch!==null)
-            id = context.resources.getIdentifier(genreMatch, "drawable", context.packageName)
-        if (id===0) id=context.resources.getIdentifier("picture1", "drawable", context.packageName)
-        holder.movieImage.setImageResource(id)
-        holder.itemView.setOnClickListener{ onItemClicked(movies[position]) }
+        holder.movieTitle.text = movies[position].title;
+        //Pronalazimo id drawable elementa na osnovu naziva žanra
+        val context: Context = holder.movieImage.getContext()
+        var id: Int = context.getResources()
+            .getIdentifier("picture1", "drawable", context.getPackageName())
         Glide.with(context)
             .load(posterPath + movies[position].posterPath)
             .centerCrop()

@@ -32,24 +32,21 @@ class LatestMovieService : Service() {
     private var wakeLock: PowerManager.WakeLock? = null
     private var isServiceStarted = false
     private val tmdb_api_key : String = BuildConfig.TMDB_API_KEY
-    private var movie = Movie(1,"test","test","test","test"," ","test","test")
+    private var movie = Movie(1,"test","test","test","test","test","test")
 
     override fun onBind(intent: Intent): IBinder? {
         return null
     }
-
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         startService()
         return START_STICKY
     }
-
     @SuppressLint("ForegroundServiceType")
     override fun onCreate() {
         super.onCreate()
         val notification = createNotification()
         startForeground(1, notification)
     }
-
     private fun startService() {
         if (isServiceStarted) return
         isServiceStarted = true
@@ -71,8 +68,6 @@ class LatestMovieService : Service() {
             }
         }
     }
-
-
     private fun getData() {
         try {
             val url1 =

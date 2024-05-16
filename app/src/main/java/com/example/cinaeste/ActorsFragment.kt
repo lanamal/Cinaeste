@@ -1,12 +1,11 @@
 package com.example.cinaeste
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import kotlinx.coroutines.CoroutineScope
@@ -15,9 +14,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 class ActorsFragment() : Fragment() {
-    private lateinit var actorsRV:RecyclerView
-    private var actorsList= listOf<String>()
-    private lateinit var actorsRVSimpleAdapter:SimpleStringAdapter
+    private lateinit var actorsRV: RecyclerView
+    private var actorsList= listOf<Cast>()
+    private lateinit var actorsRVSimpleAdapter:SimpleCastStringAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -29,18 +28,14 @@ class ActorsFragment() : Fragment() {
         val extras = intent.extras
 
         if (extras != null) {
-            if (extras.containsKey("movie_title")) {
-                actorsList = getMovieActors()?.get(extras.getString("movie_title"))?: emptyList()
-
-            }
-            else if (extras.containsKey("movie_id")){
+            if (extras.containsKey("movie_id")){
                 getActorsById(extras.getLong("movie_id"))
             }
         }
 
         actorsRV = view.findViewById<RecyclerView>(R.id.listActors)
         actorsRV.layoutManager = LinearLayoutManager(activity)
-        actorsRVSimpleAdapter = SimpleStringAdapter(actorsList)
+        actorsRVSimpleAdapter = SimpleCastStringAdapter(actorsList)
         actorsRV.adapter = actorsRVSimpleAdapter
         return view
     }
@@ -48,18 +43,16 @@ class ActorsFragment() : Fragment() {
 
         val scope = CoroutineScope(Job() + Dispatchers.Main)
         scope.launch{
-            val result =ActorMovieRepository.getActors(query)
+            val result =ActorMovieRepository.getCast(query)
             when (result) {
-                is Result.Success<MutableList<String>> -> actorsRetrieved(result.data)
+                is GetCastResponse -> actorsRetrieved(result.cast)
                 else-> Log.v("meh","meh")
             }
         }
     }
-    @SuppressLint("NotifyDataSetChanged")
-    fun actorsRetrieved(actors:MutableList<String>){
+    fun actorsRetrieved(actors:List<Cast>){
         actorsList=actors
         actorsRVSimpleAdapter.list = actors;
         actorsRVSimpleAdapter.notifyDataSetChanged();
     }
-
 }

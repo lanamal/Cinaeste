@@ -12,8 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
 
 class MovieDetailResultActivity : AppCompatActivity() {
-
-    private  var movie= Movie(0, "Test", "Test", "Test", "Test", "Test", "Test", "Test")
+    private  var movie= Movie(0, "Test", "Test", "Test", "Test", "Test", "Test")
     private lateinit var title : TextView
     private lateinit var overview : TextView
     private lateinit var releaseDate : TextView
@@ -24,7 +23,6 @@ class MovieDetailResultActivity : AppCompatActivity() {
     private val posterPath = "https://image.tmdb.org/t/p/w780"
     private val backdropPath = "https://image.tmdb.org/t/p/w500"
 
-    @SuppressLint("ServiceCast")
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,23 +48,15 @@ class MovieDetailResultActivity : AppCompatActivity() {
                 populateDetails()
             }
         }
-
     }
-
-
+    @SuppressLint("DiscouragedApi")
     private fun populateDetails() {
         title.text=movie.title
         releaseDate.text=movie.releaseDate
-        genre.text=movie.genre
         website.text=movie.homepage
         overview.text=movie.overview
         val context: Context = poster.getContext()
-        var id = 0;
-        if (movie.genre!==null)
-            id = context.getResources()
-                .getIdentifier(movie.genre, "drawable", context.getPackageName())
-        if (id===0) id=context.getResources()
-            .getIdentifier("picture1", "drawable", context.getPackageName())
+        var id = context.getResources().getIdentifier("picture1", "drawable", context.getPackageName())
         Glide.with(context)
             .load(posterPath + movie.posterPath)
             .placeholder(R.drawable.picture1)
@@ -82,5 +72,4 @@ class MovieDetailResultActivity : AppCompatActivity() {
             .fallback(R.drawable.backdrop)
             .into(backdrop);
     }
-
 }
