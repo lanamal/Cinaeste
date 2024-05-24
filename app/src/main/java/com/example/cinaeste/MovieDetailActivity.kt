@@ -7,11 +7,12 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
+import android.view.View
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.os.bundleOf
-import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.bumptech.glide.Glide
@@ -32,8 +33,11 @@ class MovieDetailActivity : AppCompatActivity() {
     private lateinit var poster : ImageView
     private lateinit var backdrop : ImageView
     private lateinit var shareButton : FloatingActionButton
+    private lateinit var addFavorite : Button
+    private lateinit var deleteFavorite : Button
     private val posterPath = "https://image.tmdb.org/t/p/w780"
     private val backdropPath = "https://image.tmdb.org/t/p/w500"
+    val scope = CoroutineScope(Job() + Dispatchers.Main)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_movie_detail)
@@ -45,17 +49,31 @@ class MovieDetailActivity : AppCompatActivity() {
         backdrop = findViewById(R.id.movie_backdrop)
         website = findViewById(R.id.movie_website)
         shareButton = findViewById(R.id.shareButton)
+        addFavorite = findViewById(R.id.favorites)
+        deleteFavorite = findViewById(R.id.deleteButton)
+
         val extras = intent.extras
         if (extras != null) {
             if (extras.containsKey("movie_title")) {
                 movie = getMovieByTitle(extras.getString("movie_title", ""))
                 populateDetails()
             }
-            else if (extras.containsKey("movie_id")){
-                getMovieDetails(extras.getLong("movie_id"))
+            else if (extras.containsKey("movie_id") && !extras.containsKey("exists") ){
+                getMovie(extras.getLong("movie_id"))
+            }
+            else if (extras.containsKey("movie_id") && extras.containsKey("exists") ){
+                getMovieFromDB(this,extras.getLong("movie_id"))
+                addFavorite.visibility= View.GONE
+                deleteFavorite.visibility = View.VISIBLE
             }
         } else {
             finish()
+        }
+        addFavorite.setOnClickListener{
+            writeDB(this,movie)
+        }
+        deleteFavorite.setOnClickListener{
+            deleteDB(this,movie)
         }
         website.setOnClickListener{
             showWebsite()
@@ -77,8 +95,7 @@ class MovieDetailActivity : AppCompatActivity() {
         website.text=movie.homepage
         overview.text=movie.overview
         val context: Context = poster.context
-        var id: Int = context.resources
-            .getIdentifier("picture1", "drawable", context.packageName)
+        var id: Int = context.resources.getIdentifier("picture1", "drawable", context.packageName)
         poster.setImageResource(id)
         Glide.with(context)
             .load(posterPath + movie.posterPath)
@@ -120,6 +137,7 @@ class MovieDetailActivity : AppCompatActivity() {
             Log.v("Error",e.toString())
         }
     }
+
     private fun shareOverview(){
         val intent = Intent().apply {
             action = Intent.ACTION_SEND
@@ -129,8 +147,8 @@ class MovieDetailActivity : AppCompatActivity() {
         val shareIntent = Intent.createChooser(intent, null)
         startActivity(shareIntent)
     }
+
     fun getMovieDetails(query: Long){
-        val scope = CoroutineScope(Job() + Dispatchers.Main)
         scope.launch{
             val result = MovieRepository.getMovie(query)
             when (result) {
@@ -142,5 +160,70 @@ class MovieDetailActivity : AppCompatActivity() {
     fun movieRetrieved(movie:Movie){
         this.movie =movie;
         populateDetails()
+    }
+    fun onSuccess(movie:Movie){
+        this.movie =movie;
+        populateDetails()
+    }
+
+    fun onSuccess1(message:String){
+        val toast = Toast.makeText(applicationContext, "Spaseno", Toast.LENGTH_SHORT)
+        toast.show()
+        addFavorite.visibility= View.GONE
+        deleteFavorite.visibility = View.VISIBLE
+    }
+    fun onSuccess2(message:String){
+        val toast = Toast.makeText(applicationContext, "Spaseno", Toast.LENGTH_SHORT)
+        toast.show()
+        deleteFavorite.visibility= View.GONE
+        addFavorite.visibility = View.VISIBLE
+        intent.removeExtra("exists");
+    }
+    fun onError() {
+        val toast = Toast.makeText(applicationContext, "Error", Toast.LENGTH_SHORT)
+        toast.show()
+    }
+
+    fun writeDB(context: Context, movie:Movie){
+        scope.launch{
+            val result = MovieRepository.writeFavorite(context,movie)
+            when (result) {
+                is String -> onSuccess1(result)
+                else-> onError()
+            }
+        }
+    }
+    fun deleteDB(context: Context, movie:Movie){
+        scope.launch {
+            val result = MovieRepository.deleteMovie(context,movie)
+            when (result) {
+                is String -> onSuccess2(result)
+                else-> onError()
+            }
+        }
+    }
+    fun getMovie(query: Long){
+        scope.launch{
+            val result = MovieRepository.getMovie(query)
+            when (result) {
+                is Movie -> onSuccess(result)
+                else-> onError()
+            }
+        }
+    }
+    fun getMovieFromDB(context: Context, id:Long){
+
+        // Create a new coroutine on the UI thread
+        scope.launch{
+
+            // Make the network call and suspend execution until it finishes
+            val result = MovieRepository.getMovieDB(context,id)
+
+            // Display result of the network request to the user
+            when (result) {
+                is Movie -> onSuccess(result)
+                else-> onError()
+            }
+        }
     }
 }

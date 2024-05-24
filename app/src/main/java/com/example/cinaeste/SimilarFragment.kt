@@ -1,6 +1,7 @@
 package com.example.cinaeste
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -18,7 +19,7 @@ class SimilarFragment() : Fragment() {
     private lateinit var similarRV:RecyclerView
     private var movieList= listOf<Movie>()
     private lateinit var similarRVSimpleAdapter:SimpleSimilarStringAdapter
-
+    val scope = CoroutineScope(Job() + Dispatchers.Main)
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -27,10 +28,12 @@ class SimilarFragment() : Fragment() {
         var view:View = inflater.inflate(R.layout.fragment_similar, container, false)
         val intent = requireActivity().intent
         val extras = intent.extras
-
         if (extras != null) {
-            if (extras.containsKey("movie_id")){
+            if (extras.containsKey("movie_id") && !extras.containsKey("exists") ){
                 getSimilarMoviesById(extras.getLong("movie_id"))
+            }
+            else if (extras.containsKey("movie_id") && extras.containsKey("exists") ){
+                getSimilarMoviesByIdDB(requireContext(),extras.getLong("movie_id"))
             }
         }
 
@@ -42,11 +45,19 @@ class SimilarFragment() : Fragment() {
     }
     fun getSimilarMoviesById(query: Long){
 
-        val scope = CoroutineScope(Job() + Dispatchers.Main)
         scope.launch{
             val result = MovieRepository.getSimilarMovies(query)
             when (result) {
                 is GetSimilarResponse -> onSuccess(result.movies)
+                else-> onError()
+            }
+        }
+    }
+    fun getSimilarMoviesByIdDB(context: Context, id: Long){
+        scope.launch{
+            val result = MovieRepository.getSimilarMoviesDB(context,id)
+            when (result) {
+                is List<*> -> onSuccess(result)
                 else-> onError()
             }
         }
@@ -62,4 +73,3 @@ class SimilarFragment() : Fragment() {
         toast.show()
     }
 }
-
